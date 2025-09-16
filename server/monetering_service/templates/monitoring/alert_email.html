@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        .card { max-width: 600px; margin: 20px auto; padding: 20px; border-radius: 5px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .alert { color: #d9534f; }
+        .btn { display: inline-block; padding: 8px 16px; background: #337ab7; color: white; text-decoration: none; border-radius: 4px; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2 class="alert">API Monitoring Alert</h2>
+        <p>The following API endpoint has failed:</p>
+        <p><strong>Name:</strong> {{ endpoint.name }}</p>
+        <p><strong>URL:</strong> {{ endpoint.url }}</p>
+        <p><strong>Status:</strong> {% if log.status_code %}{{ log.status_code }}{% else %}Connection Failed{% endif %}</p>
+        <p><strong>Error:</strong> {{ log.response_data|truncatechars:100 }}</p>
+        <p><strong>Time:</strong> {{ log.checked_at }}</p>
+        
+        <p>View details in your dashboard:</p>
+        <a href="{{ frontend_url }}/monitoring" class="btn">Go to Dashboard</a>
+    </div>
+</body>
+</html>
